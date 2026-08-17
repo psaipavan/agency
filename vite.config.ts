@@ -29,7 +29,7 @@ export default defineConfig(async ({ command }) => ({
     }),
     // nitro produces the deployable server bundle; build-only.
     ...(command === "build"
-      ? [(await import("nitro/vite")).nitro({ defaultPreset: "cloudflare-module" })]
+      ? [(await import("nitro/vite")).nitro({ defaultPreset: "netlify" })]
       : []),
     viteReact(),
   ],
